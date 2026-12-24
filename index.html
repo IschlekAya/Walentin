@@ -15,11 +15,7 @@
       --parchment-border: #5c3a21;
       --parchment-highlight: #fff6dc;
       --ink-color: #3a2314;
-      --btn-bg: #4b8b3b;
-      --btn-hover: #5da34b;
-      --btn-border: #254a1c;
       --btn-sec-bg: #d9b87c;
-      --btn-sec-border: #6e4a2a;
     }
 
     * {
@@ -273,7 +269,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      margin-bottom: 14px;
+      margin-bottom: 4px;
     }
 
     /* Tippbare Fläche, wenn noch kein Bild geladen ist */
@@ -337,56 +333,17 @@
       background-color: #241911;
     }
 
-    /* Aktions-Buttons unter dem Bild */
-    .note-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .pixel-btn {
-      width: 100%;
-      padding: 12px 14px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: bold;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      cursor: pointer;
-      border: 3px solid;
-      transition: transform 0.08s ease;
-    }
-
-    .pixel-btn:active {
-      transform: translateY(3px);
-      box-shadow: none !important;
-    }
-
-    .pixel-btn-primary {
-      background-color: var(--btn-bg);
-      color: #ffffff;
-      border-color: var(--btn-border);
-      box-shadow: 0 4px 0 var(--btn-border);
-    }
-
-    .pixel-btn-secondary {
-      background-color: var(--btn-sec-bg);
-      color: var(--ink-color);
-      border-color: var(--btn-sec-border);
-      box-shadow: 0 3px 0 var(--btn-sec-border);
-      padding: 9px 12px;
-      font-size: 13px;
-      display: none; /* Erst sichtbar, wenn ein Bild gewählt wurde */
-    }
-
     /* Hinweiszeile für kurze Statusmeldungen (statt alert) */
     #statusMsg {
       margin-top: 8px;
       font-size: 11px;
       text-align: center;
       color: #8c2f1b;
-      min-height: 14px;
       font-weight: bold;
+    }
+
+    #statusMsg:empty {
+      display: none;
     }
 
     /* Versteckter Datei-Input */
@@ -435,12 +392,6 @@
           <img id="noteImage" alt="Geangeltes Bild auf dem Zettel" />
         </div>
 
-        <!-- Buttons -->
-        <div class="note-actions">
-          <button id="changeImgBtn" class="pixel-btn pixel-btn-secondary" type="button">Bild ändern</button>
-          <button id="continueBtn" class="pixel-btn pixel-btn-primary"
-        </div>
-
         <div id="statusMsg" aria-live="polite"></div>
       </div>
     </div>
@@ -476,8 +427,6 @@
     const noteTitleEl = document.getElementById("noteTitle");
     const uploadPlaceholder = document.getElementById("uploadPlaceholder");
     const noteImage = document.getElementById("noteImage");
-    const changeImgBtn = document.getElementById("changeImgBtn");
-    const continueBtn = document.getElementById("continueBtn");
     const closeXBtn = document.getElementById("closeXBtn");
     const imageInput = document.getElementById("imageInput");
     const statusMsg = document.getElementById("statusMsg");
@@ -629,13 +578,11 @@
         noteImage.style.display = "none";
         noteImage.removeAttribute("src");
         uploadPlaceholder.style.display = "flex";
-        changeImgBtn.style.display = "none";
         return;
       }
       noteImage.src = src;
       noteImage.style.display = "block";
       uploadPlaceholder.style.display = "none";
-      changeImgBtn.style.display = "block";
     }
 
     // Beim Start prüfen: erst VORGEGEBENES_BILD, sonst gespeichertes Bild aus localStorage
@@ -670,7 +617,6 @@
         triggerImagePicker();
       }
     });
-    changeImgBtn.addEventListener("click", triggerImagePicker);
 
     imageInput.addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
@@ -770,7 +716,6 @@
       stateTime = 0;
     }
 
-    continueBtn.addEventListener("click", closeNoteModal);
     closeXBtn.addEventListener("click", closeNoteModal);
     noteOverlay.addEventListener("click", (e) => {
       if (e.target === noteOverlay) closeNoteModal();
